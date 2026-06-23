@@ -1,0 +1,10 @@
+[
+  "rank15_mcmc-sampling-stan_SUCCESS",
+  "rank15_mcmc-sampling-stan_FAILED",
+  "rank16_pytorch-model-cli_SUCCESS",
+  "rank16_pytorch-model-cli_FAILED",
+  "rank19_protein-assembly_SUCCESS",
+  "rank19_protein-assembly_FAILED",
+  "rank20_gcode-to-text_SUCCESS",
+  "rank20_gcode-to-text_FAILED"
+]
