@@ -236,14 +236,15 @@ const headPlugin = {
 };
 
 function buildDualChart(canvas, succ, fail) {
-  // Each curve starts at 0 (its own first point as baseline); the denominator is
-  // SHARED across both curves so the SUCCESS-vs-FAILED contrast is preserved.
+  // Min-max normalization: the global min maps to 0 and the global max to 1.
+  // Both the baseline and denominator are SHARED across the two curves so the
+  // SUCCESS-vs-FAILED contrast is preserved.
   const ys = [...(succ ? succ.progress : []), ...(fail ? fail.progress : [])].map(p => p.y);
-  const span = ys.length ? Math.max(...ys) - Math.min(...ys) : 0;
+  const lo = ys.length ? Math.min(...ys) : 0;
+  const span = ys.length ? Math.max(...ys) - lo : 0;
   const mk = d => {
     if (!d || !d.progress.length) return [];
-    const base = d.progress[0].y;
-    return d.progress.map(p => ({ x: p.x, y: span > 0 ? Math.max(0, (p.y - base) / span) : 0 }));
+    return d.progress.map(p => ({ x: p.x, y: span > 0 ? (p.y - lo) / span : 0 }));
   };
   const datasets = [];
   if (succ) datasets.push({ label: 'SUCCESS', _full: mk(succ), data: [], yAxisID: 'y',
